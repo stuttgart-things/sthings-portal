@@ -1,0 +1,16 @@
+[modules.sthings-portal]
+source = ".dagger/sthings-portal"
+main = true
+
+[modules.dagger-go-sdk]
+source = "github.com/dagger/go-sdk"
+
+[sdks.go]
+module = "dagger-go-sdk"
+
+[sdks.go.scopes.".dagger/sthings-portal"]
+is-module = true
+clients = [
+  "github.com/stuttgart-things/dagger/go@v1.1.0",
+  "github.com/stuttgart-things/dagger/trivy@v1.1.0",
+]
