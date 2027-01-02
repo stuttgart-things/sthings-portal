@@ -10,7 +10,7 @@ sthings-portal (formerly homerun2-portal) — Go service that is the single web 
 - **HTTP**: stdlib `net/http` (no framework), `httputil.ReverseProxy`
 - **UI**: `html/template` + htmx (vendored, `static/htmx.min.js`)
 - **Build**: ko (`.ko.yaml`), no Dockerfile
-- **CI**: Dagger modules (`dagger/main.go`), Taskfile
+- **CI**: Dagger modules (`.dagger/sthings-portal/main.go`), Taskfile
 - **Deploy**: KCL manifests (`kcl/`), Kubernetes
 - **Infra**: GitHub Actions, semantic-release, renovate
 
@@ -76,7 +76,7 @@ The proxy forwards the request path **unchanged** (`/led/x` → service `/led/x`
 - `static/homerun2.css` — portal layout (retro banner look of the service UIs: accent gradient, `--hr-pixel` font) and the fragment `hr-*` classes; imports the tokens
 - `static/sthings-logo.png` — the stuttgart-things logo of the nav footer's credit, and the machinery theme's header logo and favicon (vendored, no request to GitHub)
 - `kcl/` — deployment manifests; `config.services` → `PORTAL_SERVICES`; `config.headerImageConfigMap`/`faviconConfigMap` → volumes under `/etc/portal/branding`, `/etc/portal/favicon` + env
-- `dagger/main.go` — Lint, Build, BuildImage, ScanImage, BuildAndTestBinary (against an nginx stub service)
+- `.dagger/sthings-portal/main.go` — Lint, Build, BuildImage, ScanImage, BuildAndTestBinary (against an nginx stub service)
 - `.github/workflows/` — `build-test` (Dagger), `build-scan-image` (ko image per PR and on main), `release` (semantic-release + kustomize OCI after a green image build on main)
 - `.releaserc`, `.goreleaser.yaml` — release config; versions come from conventional commits
 - `catalog-info.yaml` — Backstage component (system homerun2)

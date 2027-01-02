@@ -7,14 +7,14 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/sthings-portal/internal/dagger"
 	"fmt"
 )
 
-type Dagger struct{}
+type SthingsPortal struct{}
 
 // Lint runs golangci-lint on the source code
-func (m *Dagger) Lint(
+func (m *SthingsPortal) Lint(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -27,7 +27,7 @@ func (m *Dagger) Lint(
 }
 
 // Build compiles the Go binary
-func (m *Dagger) Build(
+func (m *SthingsPortal) Build(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -57,7 +57,7 @@ func (m *Dagger) Build(
 }
 
 // BuildImage builds a container image using ko and optionally pushes it
-func (m *Dagger) BuildImage(
+func (m *SthingsPortal) BuildImage(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -74,7 +74,7 @@ func (m *Dagger) BuildImage(
 }
 
 // ScanImage scans a container image for vulnerabilities using Trivy
-func (m *Dagger) ScanImage(
+func (m *SthingsPortal) ScanImage(
 	ctx context.Context,
 	imageRef string,
 	// +optional
@@ -89,7 +89,7 @@ func (m *Dagger) ScanImage(
 // BuildAndTestBinary runs the unit tests, builds the binary and checks it in
 // front of a stand-in service: the portal's own pages, the health endpoint,
 // and a request proxied to the service under its prefix.
-func (m *Dagger) BuildAndTestBinary(
+func (m *SthingsPortal) BuildAndTestBinary(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional
